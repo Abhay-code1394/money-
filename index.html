@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { margin: 5px; padding: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid black; padding: 8px; text-align: center; }
+    #reportModal {
+      display:none; position:fixed; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      background:white; padding:20px; border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.3); z-index:1000;
+    }
+  </style>
+</head>
+<body>
+  <h1>💰 Money Manager</h1>
+
+  <h2>Morning Income</h2>
+  <input type="text" id="morningNote" placeholder="Note">
+  <input type="number" id="morningInput" placeholder="Amount">
+  <button onclick="addIncome('morning')">Add Morning</button>
+  <p id="morningTotal">0</p>
+
+  <h2>Evening Income</h2>
+  <input type="text" id="eveningNote" placeholder="Note">
+  <input type="number" id="eveningInput" placeholder="Amount">
+  <button onclick="addIncome('evening')">Add Evening</button>
+  <p id="eveningTotal">0</p>
+
+  <h2>Expenses (Kharcha)</h2>
+  <input type="text" id="expenseNote" placeholder="Note">
+  <input type="number" id="expenseInput" placeholder="Amount">
+  <button onclick="addExpense()">Add Expense</button>
+  <p id="expenseTotal">0</p>
+
+  <h2>Balance</h2>
+  <p id="balance">0</p>
+
+  <button onclick="sendDailySummary()">📊 Show Daily Report</button>
+
+  <!-- Transaction History -->
+  <h2>📋 Transaction History</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Note</th>
+        <th>Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody id="transactionTable"></tbody>
+  </table>
+
+  <!-- Daily Report Modal -->
+  <div id="reportModal">
+    <h2>📊 Daily Money Report</h2>
+    <table>
+      <tr><th>Category</th><th>Amount (₹)</th></tr>
+      <tr><td>Morning Income</td><td id="modalMorning">0</td></tr>
+      <tr><td>Evening Income</td><td id="modalEvening">0</td></tr>
+      <tr><td>Expenses</td><td id="modalExpenses">0</td></tr>
+      <tr><th>Total Balance</th><th id="modalBalance">0</th></tr>
+    </table>
+    <br>
+    <button onclick="closeReport()">❌ Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
